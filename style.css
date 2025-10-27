@@ -1,0 +1,457 @@
+/* ==================================== */
+/* 0. Global & Utility Styles */
+/* ==================================== */
+:root {
+    --primary-color: #007bff; /* Blue for primary actions */
+    --secondary-color: #28a745; /* Green for booking */
+    --background-color: #f4f7f6;
+    --card-background: #ffffff;
+    --text-dark: #333;
+    --text-light: #666;
+    --border-color: #ddd;
+    --rac-color: #ffc107; /* Yellow for RAC/Waitlist */
+    --soldout-color: #dc3545; /* Red for Sold Out */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-color); 
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==================================== */
+/* 1. Header & Navigation */
+/* ==================================== */
+.main-header {
+    background-color:white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.rail-icon {
+    font-size: 1.8rem;
+    margin-right: 5px;
+}
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+.main-nav li {
+    margin-left: 25px;
+}
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+.main-nav .auth-link {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--primary-color);
+    padding: 5px 15px;
+    transition: all 0.2s;
+}
+.main-nav .auth-link:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ==================================== */
+/* 2. Hero Section & Search Form */
+/* ==================================== */
+.hero-section {
+    position: relative;
+    background: url('1.jpg') no-repeat center center/cover;
+    height: 661px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+.hero-content {
+    position: relative;
+    color: white;
+    z-index: 10;
+}
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.search-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.form-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.form-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+.form-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-search {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-search:hover {
+    background-color: #0056b3;
+}
+
+/* ==================================== */
+/* 3. Results Section (Train Cards) */
+/* ==================================== */
+.results-section {
+    padding: 20px 0;
+}
+.section-title {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+.initial-message, .no-results {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    padding: 50px 0;
+    background-color: var(--card-background);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.search-summary-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.train-card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+    border-left: 5px solid var(--secondary-color);
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.train-name {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.timing-info {
+    text-align: right;
+    font-size: 0.9rem;
+}
+.time-route {
+    display: block;
+    font-weight: 600;
+}
+.duration {
+    color: var(--text-light);
+}
+
+.class-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.class-item {
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.2s;
+}
+.class-item:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+.class-name {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.fare {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.status {
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+.status.available {
+    background-color: #d4edda;
+    color: var(--secondary-color);
+}
+.status.rac {
+    background-color: #fff3cd;
+    color: var(--rac-color);
+}
+.status.sold-out {
+    background-color: #f8d7da;
+    color: var(--soldout-color);
+}
+
+.btn-book {
+    background-color: var(--secondary-color);
+    color: white;
+    width: 100%;
+}
+.btn-book:hover { background-color: #1e7e34; }
+
+.btn-check {
+    background-color: var(--rac-color);
+    color: white;
+    width: 100%;
+}
+.btn-check:hover { background-color: #d8a005; }
+
+.btn-sold-out {
+    background-color: #6c757d;
+    color: white;
+    opacity: 0.7;
+    cursor: not-allowed;
+    width: 100%;
+}
+.btn-cancel {
+    background-color: var(--soldout-color);
+    opacity: 1;
+    cursor: pointer;
+}
+.btn-cancel:hover { background-color: #c82333; }
+
+/* ==================================== */
+/* 4. Auth Modal Styles */
+/* ==================================== */
+.modal-overlay {
+    display: none; 
+    position: fixed; 
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); 
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+.close-btn {
+    color: var(--text-light);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--text-dark);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background-color: #e9ecef;
+    color: var(--text-dark);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.tab-btn:first-child {
+    border-radius: 4px 0 0 4px;
+}
+.tab-btn:last-child {
+    border-radius: 0 4px 4px 0;
+}
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.auth-form h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.auth-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.auth-form .btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+.auth-form {
+    display: none; 
+}
+.auth-form.active {
+    display: block;
+}
+
+/* My Bookings Styles */
+.booking-details p {
+    margin: 5px 0;
+    font-size: 1rem;
+}
+.booking-details ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+/* ==================================== */
+/* Media Query for Responsiveness */
+/* ==================================== */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-search {
+        width: 100%;
+    }
+    
+    .search-summary-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .nav-content {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+    .main-nav ul {
+        margin-top: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .main-nav li {
+        margin: 5px 10px;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .timing-info {
+        text-align: left;
+        margin-top: 5px;
+    }
+}
